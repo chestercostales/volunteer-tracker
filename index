@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Liam's Volunteer Tracker</title>
+
+  <!-- Home-screen app tags (iOS & Android) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Volunteer Log" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding: 16px 14px 48px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-top: 4px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Summary Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .stat-value.verified { color: var(--green); }
+    .stat-value.pending { color: var(--amber); }
+    .stat-value.total { color: var(--accent); }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Progress Bar */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .goal-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-verified {
+      background: var(--green);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill-pending {
+      background: var(--amber);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Category Pills breakdown */
+    .cat-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .cat-chip {
+      font-size: 0.72rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      color: var(--muted);
+    }
+
+    .cat-chip strong { color: var(--text); }
+
+    /* Form Elements */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    .quick-time-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn-quick {
+      flex: 1;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-quick:active { background: rgba(56, 189, 248, 0.25); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-primary:active { opacity: 0.9; }
+
+    .btn-cancel {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .status-toggle-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .status-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .status-btn.active-pending {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .status-btn.active-verified {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* MapSwipe Optional Box */
+    #mapswipe-box {
+      display: none;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Toolbar & Filters */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    select {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.82rem;
+      flex: 1;
+    }
+
+    /* Entry List */
+    .entry-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .entry-item:first-child { border-top: none; padding-top: 4px; }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .entry-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .entry-hours {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 5px;
+      cursor: pointer;
+    }
+
+    .badge-cat {
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+    }
+
+    .badge-verified {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-pending {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .entry-notes {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 5px;
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-sm {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-sm.danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Export/Backup Buttons */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 6px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px 8px;
+    }
+
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Liam's Volunteer Tracker</h1>
+      <div class="subtitle">Quick-log for NHS, MapSwipe &amp; College Apps</div>
+    </div>
+  </header>
+
+  <!-- Dashboard Summary -->
+  <section class="card">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value verified" id="stat-verified">0.0</div>
+        <div class="stat-label">Verified</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value pending" id="stat-pending">0.0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value total" id="stat-total">0.0</div>
+        <div class="stat-label">Total Hrs</div>
+      </div>
+    </div>
+
+    <div class="progress-header">
+      <span id="goal-label">Goal Progress: 0.0 / 20 hrs (0%)</span>
+      <button type="button" class="goal-btn" id="edit-goal-btn">Edit Goal</button>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill-verified" id="bar-verified" style="width: 0%"></div>
+      <div class="progress-fill-pending" id="bar-pending" style="width: 0%"></div>
+    </div>
+
+    <div class="cat-breakdown" id="cat-breakdown"></div>
+  </section>
+
+  <!-- Quick-Log Form -->
+  <section class="card">
+    <div class="section-title">
+      <span id="form-title">Log Volunteer Time</span>
+    </div>
+
+    <form id="log-form">
+      <label>Category</label>
+      <div class="pill-group" id="category-pills">
+        <button type="button" class="pill active" data-cat="NHS">NHS</button>
+        <button type="button" class="pill" data-cat="MapSwipe">MapSwipe</button>
+        <button type="button" class="pill" data-cat="XC/Lax Volunteering">XC/Lax</button>
+        <button type="button" class="pill" data-cat="School/Community">School/Community</button>
+        <button type="button" class="pill" data-cat="Other">Other</button>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="entry-date">Date</label>
+          <input type="date" id="entry-date" required />
+        </div>
+        <div>
+          <label for="entry-org">Event / Organization</label>
+          <input type="text" id="entry-org" placeholder="e.g. Food Pantry, MapSwipe" required />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="entry-hours">Hours</label>
+          <input type="number" id="entry-hours" min="0" step="1" value="0" required />
+        </div>
+        <div>
+          <label for="entry-mins">Minutes</label>
+          <input type="number" id="entry-mins" min="0" max="59" step="1" value="0" required />
+        </div>
+      </div>
+
+      <div class="quick-time-row">
+        <button type="button" class="btn-quick" data-add="15">+15m</button>
+        <button type="button" class="btn-quick" data-add="30">+30m</button>
+        <button type="button" class="btn-quick" data-add="60">+1h</button>
+        <button type="button" class="btn-quick" id="clear-time-btn">Clear</button>
+      </div>
+
+      <!-- MapSwipe Optional Field -->
+      <div id="mapswipe-box">
+        <label for="entry-tasks">MapSwipe Tasks Completed (optional)</label>
+        <input type="number" id="entry-tasks" min="0" placeholder="e.g. 500" />
+        <div class="hint" id="mapswipe-estimate">Est. area: ~0.0 sq mi (≈ 115 tasks per sq mi)</div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="entry-supervisor">Supervisor / Advisor</label>
+          <input type="text" id="entry-supervisor" placeholder="Name" />
+        </div>
+        <div>
+          <label for="entry-contact">Email / Phone</label>
+          <input type="text" id="entry-contact" placeholder="Optional contact" />
+        </div>
+      </div>
+
+      <label for="entry-notes">Notes (what you did)</label>
+      <textarea id="entry-notes" placeholder="Brief description for NHS form or Common App..."></textarea>
+
+      <label style="margin-top: 8px;">Verification Status</label>
+      <div class="status-toggle-row">
+        <button type="button" class="status-btn active-pending" id="status-pending">Pending Verification</button>
+        <button type="button" class="status-btn" id="status-verified">Verified / Submitted</button>
+      </div>
+
+      <button type="submit" class="btn-primary" id="submit-btn">Save Entry</button>
+      <button type="button" class="btn-cancel" id="cancel-edit-btn">Cancel Edit</button>
+    </form>
+  </section>
+
+  <!-- History & Filters -->
+  <section class="card">
+    <div class="section-title">
+      <span>Logged Entries</span>
+      <span id="entry-count" style="font-size: 0.78rem; color: var(--muted);">0 entries</span>
+    </div>
+
+    <div class="filter-row">
+      <select id="filter-cat">
+        <option value="ALL">All Categories</option>
+        <option value="NHS">NHS</option>
+        <option value="MapSwipe">MapSwipe</option>
+        <option value="XC/Lax Volunteering">XC/Lax</option>
+        <option value="School/Community">School/Community</option>
+        <option value="Other">Other</option>
+      </select>
+      <select id="filter-status">
+        <option value="ALL">All Statuses</option>
+        <option value="Pending">Pending Only</option>
+        <option value="Verified">Verified Only</option>
+      </select>
+    </div>
+
+    <div id="entries-list"></div>
+  </section>
+
+  <!-- Backup & Export -->
+  <section class="card">
+    <div class="section-title"><span>Backup &amp; Export</span></div>
+    <div class="backup-grid">
+      <button type="button" class="btn-outline" id="export-csv-btn">Export CSV</button>
+      <button type="button" class="btn-outline" id="export-json-btn">Backup JSON</button>
+      <button type="button" class="btn-outline" id="import-json-btn">Restore JSON</button>
+    </div>
+    <input type="file" id="import-file" accept=".json" />
+  </section>
+
+  <script>
+    const STORAGE_KEY = "liam_volunteer_log_v1";
+    const GOAL_KEY = "liam_volunteer_goal_v1";
+    const CATEGORIES = ["NHS", "MapSwipe", "XC/Lax Volunteering", "School/Community", "Other"];
+
+    let entries = loadEntries();
+    let goalHours = loadGoal();
+    let selectedCategory = "NHS";
+    let selectedStatus = "Pending";
+    let editingId = null;
+
+    // Elements
+    const form = document.getElementById("log-form");
+    const formTitle = document.getElementById("form-title");
+    const submitBtn = document.getElementById("submit-btn");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const dateInput = document.getElementById("entry-date");
+    const orgInput = document.getElementById("entry-org");
+    const hoursInput = document.getElementById("entry-hours");
+    const minsInput = document.getElementById("entry-mins");
+    const tasksInput = document.getElementById("entry-tasks");
+    const mapswipeBox = document.getElementById("mapswipe-box");
+    const mapswipeEstimate = document.getElementById("mapswipe-estimate");
+    const supervisorInput = document.getElementById("entry-supervisor");
+    const contactInput = document.getElementById("entry-contact");
+    const notesInput = document.getElementById("entry-notes");
+    const statusPendingBtn = document.getElementById("status-pending");
+    const statusVerifiedBtn = document.getElementById("status-verified");
+    const filterCat = document.getElementById("filter-cat");
+    const filterStatus = document.getElementById("filter-status");
+    const entriesList = document.getElementById("entries-list");
+    const importFileInput = document.getElementById("import-file");
+
+    // Initialize today's date
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().split("T")[0];
+    }
+    dateInput.value = todayStr();
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveEntries() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function loadGoal() {
+      const val = parseFloat(localStorage.getItem(GOAL_KEY));
+      return isNaN(val) || val <= 0 ? 20 : val;
+    }
+
+    function formatHrs(totalMins) {
+      return (totalMins / 60).toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    // Category Pills
+    document.querySelectorAll("#category-pills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setCategory(btn.dataset.cat);
+      });
+    });
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll("#category-pills .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+      mapswipeBox.style.display = cat === "MapSwipe" ? "block" : "none";
+      if (cat === "MapSwipe" && !orgInput.value.trim()) {
+        orgInput.value = "MapSwipe";
+      }
+    }
+
+    // Quick-add time buttons
+    document.querySelectorAll(".btn-quick[data-add]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const add = parseInt(btn.dataset.add, 10);
+        const currentTotal = (parseInt(hoursInput.value || 0, 10) * 60) + parseInt(minsInput.value || 0, 10);
+        const nextTotal = currentTotal + add;
+        hoursInput.value = Math.floor(nextTotal / 60);
+        minsInput.value = nextTotal % 60;
+      });
+    });
+
+    document.getElementById("clear-time-btn").addEventListener("click", () => {
+      hoursInput.value = 0;
+      minsInput.value = 0;
+    });
+
+    // MapSwipe tasks estimate
+    tasksInput.addEventListener("input", () => {
+      const tasks = parseInt(tasksInput.value || 0, 10);
+      const sqMi = (tasks / 115).toFixed(1);
+      mapswipeEstimate.textContent = `Est. area: ~${sqMi} sq mi (≈ 115 tasks per sq mi)`;
+    });
+
+    // Status Toggle
+    function setStatus(status) {
+      selectedStatus = status;
+      statusPendingBtn.classList.toggle("active-pending", status === "Pending");
+      statusVerifiedBtn.classList.toggle("active-verified", status === "Verified");
+    }
+    statusPendingBtn.addEventListener("click", () => setStatus("Pending"));
+    statusVerifiedBtn.addEventListener("click", () => setStatus("Verified"));
+
+    // Edit Goal
+    document.getElementById("edit-goal-btn").addEventListener("click", () => {
+      const input = prompt("Enter target volunteer hours goal:", goalHours);
+      if (input === null) return;
+      const num = parseFloat(input);
+      if (!isNaN(num) && num > 0) {
+        goalHours = num;
+        localStorage.setItem(GOAL_KEY, String(goalHours));
+        render();
+      }
+    });
+
+    // Submit Form
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const hrs = parseInt(hoursInput.value || 0, 10);
+      const mins = parseInt(minsInput.value || 0, 10);
+      const totalMinutes = hrs * 60 + mins;
+
+      if (totalMinutes <= 0) {
+        alert("Please enter at least 1 minute of volunteer time.");
+        return;
+      }
+
+      const item = {
+        id: editingId || Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: dateInput.value,
+        category: selectedCategory,
+        org: orgInput.value.trim(),
+        minutes: totalMinutes,
+        tasks: selectedCategory === "MapSwipe" ? (parseInt(tasksInput.value || 0, 10) || 0) : 0,
+        supervisor: supervisorInput.value.trim(),
+        contact: contactInput.value.trim(),
+        notes: notesInput.value.trim(),
+        status: selectedStatus
+      };
+
+      if (editingId) {
+        const idx = entries.findIndex(x => x.id === editingId);
+        if (idx !== -1) entries[idx] = item;
+      } else {
+        entries.push(item);
+      }
+
+      entries.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      saveEntries();
+      resetForm();
+      render();
+    });
+
+    function resetForm() {
+      editingId = null;
+      formTitle.textContent = "Log Volunteer Time";
+      submitBtn.textContent = "Save Entry";
+      cancelEditBtn.style.display = "none";
+      dateInput.value = todayStr();
+      orgInput.value = "";
+      hoursInput.value = 0;
+      minsInput.value = 0;
+      tasksInput.value = "";
+      mapswipeEstimate.textContent = "Est. area: ~0.0 sq mi (≈ 115 tasks per sq mi)";
+      supervisorInput.value = "";
+      contactInput.value = "";
+      notesInput.value = "";
+      setCategory("NHS");
+      setStatus("Pending");
+    }
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    // Filters
+    filterCat.addEventListener("change", render);
+    filterStatus.addEventListener("change", render);
+
+    // Render Dashboard + List
+    function render() {
+      let verifiedMins = 0;
+      let pendingMins = 0;
+      const catTotals = {};
+      CATEGORIES.forEach(c => catTotals[c] = 0);
+
+      entries.forEach(e => {
+        if (e.status === "Verified") verifiedMins += e.minutes;
+        else pendingMins += e.minutes;
+        catTotals[e.category] = (catTotals[e.category] || 0) + e.minutes;
+      });
+
+      const totalMins = verifiedMins + pendingMins;
+      const verifiedHrs = verifiedMins / 60;
+      const pendingHrs = pendingMins / 60;
+      const totalHrs = totalMins / 60;
+
+      document.getElementById("stat-verified").textContent = verifiedHrs.toFixed(1);
+      document.getElementById("stat-pending").textContent = pendingHrs.toFixed(1);
+      document.getElementById("stat-total").textContent = totalHrs.toFixed(1);
+
+      const pctVerified = Math.min(100, (verifiedHrs / goalHours) * 100);
+      const pctPending = Math.min(100 - pctVerified, (pendingHrs / goalHours) * 100);
+      const totalPct = Math.round((totalHrs / goalHours) * 100);
+
+      document.getElementById("goal-label").textContent =
+        `Goal Progress: ${totalHrs.toFixed(1)} / ${goalHours} hrs (${totalPct}%)`;
+      document.getElementById("bar-verified").style.width = `${pctVerified}%`;
+      document.getElementById("bar-pending").style.width = `${pctPending}%`;
+
+      // Category breakdown chips
+      const breakdownEl = document.getElementById("cat-breakdown");
+      breakdownEl.innerHTML = "";
+      Object.entries(catTotals).forEach(([cat, mins]) => {
+        if (mins > 0) {
+          const span = document.createElement("span");
+          span.className = "cat-chip";
+          span.innerHTML = `${cat}: <strong>${formatHrs(mins)}h</strong>`;
+          breakdownEl.appendChild(span);
+        }
+      });
+
+      // Filtered Entries
+      const fCat = filterCat.value;
+      const fStatus = filterStatus.value;
+      const filtered = entries.filter(e =>
+        (fCat === "ALL" || e.category === fCat) &&
+        (fStatus === "ALL" || e.status === fStatus)
+      );
+
+      document.getElementById("entry-count").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}`;
+
+      if (filtered.length === 0) {
+        entriesList.innerHTML = `<div class="empty-state">No entries logged yet. Use the form above to add one!</div>`;
+        return;
+      }
+
+      entriesList.innerHTML = "";
+      filtered.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "entry-item";
+
+        const badgeClass = e.status === "Verified" ? "badge-verified" : "badge-pending";
+        const tasksText = e.tasks > 0 ? ` • ${e.tasks.toLocaleString()} tasks (~${(e.tasks / 115).toFixed(1)} sq mi)` : "";
+        const supText = e.supervisor ? ` • Sup: ${escapeHtml(e.supervisor)}` : "";
+
+        div.innerHTML = `
+          <div class="entry-top">
+            <div>
+              <div class="entry-title">${escapeHtml(e.org)}</div>
+              <div class="entry-meta">
+                ${e.date}${tasksText}${supText}
+              </div>
+              <div style="margin-top: 5px;">
+                <span class="badge badge-cat">${escapeHtml(e.category)}</span>
+                <span class="badge ${badgeClass}" data-toggle="${e.id}" title="Tap to toggle status">${e.status}</span>
+              </div>
+            </div>
+            <div class="entry-hours">${formatHrs(e.minutes)} hrs</div>
+          </div>
+          ${e.notes ? `<div class="entry-notes">${escapeHtml(e.notes)}</div>` : ""}
+          <div class="entry-actions">
+            <button type="button" class="btn-sm" data-edit="${e.id}">Edit</button>
+            <button type="button" class="btn-sm danger" data-delete="${e.id}">Delete</button>
+          </div>
+        `;
+        entriesList.appendChild(div);
+      });
+
+      // Wire row actions
+      entriesList.querySelectorAll("[data-toggle]").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = entries.find(x => x.id === el.dataset.toggle);
+          if (item) {
+            item.status = item.status === "Verified" ? "Pending" : "Verified";
+            saveEntries();
+            render();
+          }
+        });
+      });
+
+      entriesList.querySelectorAll("[data-edit]").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = entries.find(x => x.id === el.dataset.edit);
+          if (!item) return;
+          editingId = item.id;
+          formTitle.textContent = "Edit Entry";
+          submitBtn.textContent = "Update Entry";
+          cancelEditBtn.style.display = "block";
+          dateInput.value = item.date;
+          orgInput.value = item.org;
+          hoursInput.value = Math.floor(item.minutes / 60);
+          minsInput.value = item.minutes % 60;
+          tasksInput.value = item.tasks || "";
+          supervisorInput.value = item.supervisor || "";
+          contactInput.value = item.contact || "";
+          notesInput.value = item.notes || "";
+          setCategory(item.category);
+          setStatus(item.status);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      entriesList.querySelectorAll("[data-delete]").forEach(el => {
+        el.addEventListener("click", () => {
+          if (confirm("Delete this volunteer entry?")) {
+            entries = entries.filter(x => x.id !== el.dataset.delete);
+            saveEntries();
+            render();
+          }
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Export CSV
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      if (entries.length === 0) {
+        alert("No entries to export.");
+        return;
+      }
+      const headers = ["Date", "Category", "Organization", "Hours", "Minutes", "MapSwipe Tasks", "Status", "Supervisor", "Contact", "Notes"];
+      const rows = entries.map(e => [
+        e.date,
+        e.category,
+        e.org,
+        (e.minutes / 60).toFixed(2),
+        e.minutes,
+        e.tasks || 0,
+        e.status,
+        e.supervisor || "",
+        e.contact || "",
+        (e.notes || "").replace(/\n/g, " ")
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      downloadFile(csv, `liam-volunteer-hours-${todayStr()}.csv`, "text/csv;charset=utf-8;");
+    });
+
+    // Export JSON Backup
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const payload = JSON.stringify({ goalHours, entries }, null, 2);
+      downloadFile(payload, `liam-volunteer-backup-${todayStr()}.json`, "application/json");
+    });
+
+    // Import JSON Backup
+    document.getElementById("import-json-btn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) {
+            entries = data;
+          } else if (data && Array.isArray(data.entries)) {
+            entries = data.entries;
+            if (data.goalHours) {
+              goalHours = Number(data.goalHours);
+              localStorage.setItem(GOAL_KEY, String(goalHours));
+            }
+          } else {
+            throw new Error("Invalid format");
+          }
+          saveEntries();
+          render();
+          alert(`Restored ${entries.length} entries!`);
+        } catch {
+          alert("Could not read backup file. Make sure it's a valid JSON backup.");
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = "";
+    });
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
