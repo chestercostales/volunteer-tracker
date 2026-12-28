@@ -91,8 +91,303 @@
 
     .stat-label {
       font-size: 0.72rem;
-      color
-MapSwipe &amp; College Apps</div>
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Progress Bar */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .goal-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: var(--green);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Category Pills breakdown */
+    .cat-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .cat-chip {
+      font-size: 0.72rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      color: var(--muted);
+    }
+
+    .cat-chip strong { color: var(--text); }
+
+    /* Form Elements */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+
+    .quick-time-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn-quick {
+      flex: 1;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-quick:active { background: rgba(56, 189, 248, 0.25); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-primary:active { opacity: 0.9; }
+
+    .btn-cancel {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Toolbar & Filters */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    select {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.82rem;
+      width: 100%;
+    }
+
+    /* Entry List */
+    .entry-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .entry-item:first-child { border-top: none; padding-top: 4px; }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .entry-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .entry-hours {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+    }
+
+    .entry-notes {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 5px;
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-sm {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-sm.danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Export/Backup Buttons */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 6px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px 8px;
+    }
+
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Liam's Volunteer Tracker</h1>
+      <div class="subtitle">Quick-log for school, community &amp; sports</div>
     </div>
   </header>
 
@@ -100,16 +395,16 @@ MapSwipe &amp; College Apps</div>
   <section class="card">
     <div class="stats-grid">
       <div class="stat-box">
-        <div class="stat-value verified" id="stat-verified">0.0</div>
-        <div class="stat-label">Verified</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-value pending" id="stat-pending">0.0</div>
-        <div class="stat-label">Pending</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-value total" id="stat-total">0.0</div>
+        <div class="stat-value green" id="stat-total">0.0</div>
         <div class="stat-label">Total Hrs</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="stat-month">0.0</div>
+        <div class="stat-label">This Month</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="stat-entries">0</div>
+        <div class="stat-label">Entries</div>
       </div>
     </div>
 
@@ -118,8 +413,7 @@ MapSwipe &amp; College Apps</div>
       <button type="button" class="goal-btn" id="edit-goal-btn">Edit Goal</button>
     </div>
     <div class="progress-track">
-      <div class="progress-fill-verified" id="bar-verified" style="width: 0%"></div>
-      <div class="progress-fill-pending" id="bar-pending" style="width: 0%"></div>
+      <div class="progress-fill" id="bar-progress" style="width: 0%"></div>
     </div>
 
     <div class="cat-breakdown" id="cat-breakdown"></div>
@@ -134,10 +428,9 @@ MapSwipe &amp; College Apps</div>
     <form id="log-form">
       <label>Category</label>
       <div class="pill-group" id="category-pills">
-        <button type="button" class="pill active" data-cat="NHS">NHS</button>
-        <button type="button" class="pill" data-cat="MapSwipe">MapSwipe</button>
-        <button type="button" class="pill" data-cat="XC/Lax Volunteering">XC/Lax</button>
-        <button type="button" class="pill" data-cat="School/Community">School/Community</button>
+        <button type="button" class="pill active" data-cat="School">School</button>
+        <button type="button" class="pill" data-cat="Community">Community</button>
+        <button type="button" class="pill" data-cat="Sports">Sports</button>
         <button type="button" class="pill" data-cat="Other">Other</button>
       </div>
 
@@ -148,7 +441,7 @@ MapSwipe &amp; College Apps</div>
         </div>
         <div>
           <label for="entry-org">Event / Organization</label>
-          <input type="text" id="entry-org" placeholder="e.g. Food Pantry, MapSwipe" required />
+          <input type="text" id="entry-org" placeholder="e.g. Food Pantry, XC Meet" required />
         </div>
       </div>
 
@@ -170,13 +463,6 @@ MapSwipe &amp; College Apps</div>
         <button type="button" class="btn-quick" id="clear-time-btn">Clear</button>
       </div>
 
-      <!-- MapSwipe Optional Field -->
-      <div id="mapswipe-box">
-        <label for="entry-tasks">MapSwipe Tasks Completed (optional)</label>
-        <input type="number" id="entry-tasks" min="0" placeholder="e.g. 500" />
-        <div class="hint" id="mapswipe-estimate">Est. area: ~0.0 sq mi (≈ 115 tasks per sq mi)</div>
-      </div>
-
       <div class="row-2">
         <div>
           <label for="entry-supervisor">Supervisor / Advisor</label>
@@ -189,13 +475,7 @@ MapSwipe &amp; College Apps</div>
       </div>
 
       <label for="entry-notes">Notes (what you did)</label>
-      <textarea id="entry-notes" placeholder="Brief description for NHS form or Common App..."></textarea>
-
-      <label style="margin-top: 8px;">Verification Status</label>
-      <div class="status-toggle-row">
-        <button type="button" class="status-btn active-pending" id="status-pending">Pending Verification</button>
-        <button type="button" class="status-btn" id="status-verified">Verified / Submitted</button>
-      </div>
+      <textarea id="entry-notes" placeholder="Brief description of what you helped with..."></textarea>
 
       <button type="submit" class="btn-primary" id="submit-btn">Save Entry</button>
       <button type="button" class="btn-cancel" id="cancel-edit-btn">Cancel Edit</button>
@@ -212,16 +492,10 @@ MapSwipe &amp; College Apps</div>
     <div class="filter-row">
       <select id="filter-cat">
         <option value="ALL">All Categories</option>
-        <option value="NHS">NHS</option>
-        <option value="MapSwipe">MapSwipe</option>
-        <option value="XC/Lax Volunteering">XC/Lax</option>
-        <option value="School/Community">School/Community</option>
+        <option value="School">School</option>
+        <option value="Community">Community</option>
+        <option value="Sports">Sports</option>
         <option value="Other">Other</option>
-      </select>
-      <select id="filter-status">
-        <option value="ALL">All Statuses</option>
-        <option value="Pending">Pending Only</option>
-        <option value="Verified">Verified Only</option>
       </select>
     </div>
 
@@ -242,12 +516,11 @@ MapSwipe &amp; College Apps</div>
   <script>
     const STORAGE_KEY = "liam_volunteer_log_v1";
     const GOAL_KEY = "liam_volunteer_goal_v1";
-    const CATEGORIES = ["NHS", "MapSwipe", "XC/Lax Volunteering", "School/Community", "Other"];
+    const CATEGORIES = ["School", "Community", "Sports", "Other"];
 
     let entries = loadEntries();
     let goalHours = loadGoal();
-    let selectedCategory = "NHS";
-    let selectedStatus = "Pending";
+    let selectedCategory = "School";
     let editingId = null;
 
     // Elements
@@ -259,25 +532,22 @@ MapSwipe &amp; College Apps</div>
     const orgInput = document.getElementById("entry-org");
     const hoursInput = document.getElementById("entry-hours");
     const minsInput = document.getElementById("entry-mins");
-    const tasksInput = document.getElementById("entry-tasks");
-    const mapswipeBox = document.getElementById("mapswipe-box");
-    const mapswipeEstimate = document.getElementById("mapswipe-estimate");
     const supervisorInput = document.getElementById("entry-supervisor");
     const contactInput = document.getElementById("entry-contact");
     const notesInput = document.getElementById("entry-notes");
-    const statusPendingBtn = document.getElementById("status-pending");
-    const statusVerifiedBtn = document.getElementById("status-verified");
     const filterCat = document.getElementById("filter-cat");
-    const filterStatus = document.getElementById("filter-status");
     const entriesList = document.getElementById("entries-list");
     const importFileInput = document.getElementById("import-file");
 
-    // Initialize today's date
     function todayStr() {
       const d = new Date();
       return d.toISOString().split("T")[0];
     }
     dateInput.value = todayStr();
+
+    function currentMonthPrefix() {
+      return todayStr().slice(0, 7);
+    }
 
     function loadEntries() {
       try {
@@ -309,14 +579,10 @@ MapSwipe &amp; College Apps</div>
     });
 
     function setCategory(cat) {
-      selectedCategory = cat;
+      selectedCategory = CATEGORIES.includes(cat) ? cat : "Other";
       document.querySelectorAll("#category-pills .pill").forEach(b => {
-        b.classList.toggle("active", b.dataset.cat === cat);
+        b.classList.toggle("active", b.dataset.cat === selectedCategory);
       });
-      mapswipeBox.style.display = cat === "MapSwipe" ? "block" : "none";
-      if (cat === "MapSwipe" && !orgInput.value.trim()) {
-        orgInput.value = "MapSwipe";
-      }
     }
 
     // Quick-add time buttons
@@ -334,22 +600,6 @@ MapSwipe &amp; College Apps</div>
       hoursInput.value = 0;
       minsInput.value = 0;
     });
-
-    // MapSwipe tasks estimate
-    tasksInput.addEventListener("input", () => {
-      const tasks = parseInt(tasksInput.value || 0, 10);
-      const sqMi = (tasks / 115).toFixed(1);
-      mapswipeEstimate.textContent = `Est. area: ~${sqMi} sq mi (≈ 115 tasks per sq mi)`;
-    });
-
-    // Status Toggle
-    function setStatus(status) {
-      selectedStatus = status;
-      statusPendingBtn.classList.toggle("active-pending", status === "Pending");
-      statusVerifiedBtn.classList.toggle("active-verified", status === "Verified");
-    }
-    statusPendingBtn.addEventListener("click", () => setStatus("Pending"));
-    statusVerifiedBtn.addEventListener("click", () => setStatus("Verified"));
 
     // Edit Goal
     document.getElementById("edit-goal-btn").addEventListener("click", () => {
@@ -381,11 +631,9 @@ MapSwipe &amp; College Apps</div>
         category: selectedCategory,
         org: orgInput.value.trim(),
         minutes: totalMinutes,
-        tasks: selectedCategory === "MapSwipe" ? (parseInt(tasksInput.value || 0, 10) || 0) : 0,
         supervisor: supervisorInput.value.trim(),
         contact: contactInput.value.trim(),
-        notes: notesInput.value.trim(),
-        status: selectedStatus
+        notes: notesInput.value.trim()
       };
 
       if (editingId) {
@@ -410,51 +658,47 @@ MapSwipe &amp; College Apps</div>
       orgInput.value = "";
       hoursInput.value = 0;
       minsInput.value = 0;
-      tasksInput.value = "";
-      mapswipeEstimate.textContent = "Est. area: ~0.0 sq mi (≈ 115 tasks per sq mi)";
       supervisorInput.value = "";
       contactInput.value = "";
       notesInput.value = "";
-      setCategory("NHS");
-      setStatus("Pending");
+      setCategory("School");
     }
 
     cancelEditBtn.addEventListener("click", resetForm);
 
-    // Filters
+    // Filter
     filterCat.addEventListener("change", render);
-    filterStatus.addEventListener("change", render);
 
     // Render Dashboard + List
     function render() {
-      let verifiedMins = 0;
-      let pendingMins = 0;
+      let totalMins = 0;
+      let monthMins = 0;
+      const monthPrefix = currentMonthPrefix();
       const catTotals = {};
       CATEGORIES.forEach(c => catTotals[c] = 0);
 
       entries.forEach(e => {
-        if (e.status === "Verified") verifiedMins += e.minutes;
-        else pendingMins += e.minutes;
-        catTotals[e.category] = (catTotals[e.category] || 0) + e.minutes;
+        totalMins += e.minutes;
+        if ((e.date || "").startsWith(monthPrefix)) {
+          monthMins += e.minutes;
+        }
+        const catKey = CATEGORIES.includes(e.category) ? e.category : "Other";
+        catTotals[catKey] = (catTotals[catKey] || 0) + e.minutes;
       });
 
-      const totalMins = verifiedMins + pendingMins;
-      const verifiedHrs = verifiedMins / 60;
-      const pendingHrs = pendingMins / 60;
       const totalHrs = totalMins / 60;
+      const monthHrs = monthMins / 60;
 
-      document.getElementById("stat-verified").textContent = verifiedHrs.toFixed(1);
-      document.getElementById("stat-pending").textContent = pendingHrs.toFixed(1);
       document.getElementById("stat-total").textContent = totalHrs.toFixed(1);
+      document.getElementById("stat-month").textContent = monthHrs.toFixed(1);
+      document.getElementById("stat-entries").textContent = entries.length;
 
-      const pctVerified = Math.min(100, (verifiedHrs / goalHours) * 100);
-      const pctPending = Math.min(100 - pctVerified, (pendingHrs / goalHours) * 100);
-      const totalPct = Math.round((totalHrs / goalHours) * 100);
+      const pct = Math.min(100, (totalHrs / goalHours) * 100);
+      const displayPct = Math.round((totalHrs / goalHours) * 100);
 
       document.getElementById("goal-label").textContent =
-        `Goal Progress: ${totalHrs.toFixed(1)} / ${goalHours} hrs (${totalPct}%)`;
-      document.getElementById("bar-verified").style.width = `${pctVerified}%`;
-      document.getElementById("bar-pending").style.width = `${pctPending}%`;
+        `Goal Progress: ${totalHrs.toFixed(1)} / ${goalHours} hrs (${displayPct}%)`;
+      document.getElementById("bar-progress").style.width = `${pct}%`;
 
       // Category breakdown chips
       const breakdownEl = document.getElementById("cat-breakdown");
@@ -470,16 +714,14 @@ MapSwipe &amp; College Apps</div>
 
       // Filtered Entries
       const fCat = filterCat.value;
-      const fStatus = filterStatus.value;
       const filtered = entries.filter(e =>
-        (fCat === "ALL" || e.category === fCat) &&
-        (fStatus === "ALL" || e.status === fStatus)
+        fCat === "ALL" || e.category === fCat
       );
 
       document.getElementById("entry-count").textContent =
         `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}`;
 
-      if (filtered.length === 0) {
+     if (filtered.length === 0) {
         entriesList.innerHTML = `<div class="empty-state">No entries logged yet. Use the form above to add one!</div>`;
         return;
       }
@@ -488,9 +730,6 @@ MapSwipe &amp; College Apps</div>
       filtered.forEach(e => {
         const div = document.createElement("div");
         div.className = "entry-item";
-
-        const badgeClass = e.status === "Verified" ? "badge-verified" : "badge-pending";
-        const tasksText = e.tasks > 0 ? ` • ${e.tasks.toLocaleString()} tasks (~${(e.tasks / 115).toFixed(1)} sq mi)` : "";
         const supText = e.supervisor ? ` • Sup: ${escapeHtml(e.supervisor)}` : "";
 
         div.innerHTML = `
@@ -498,11 +737,10 @@ MapSwipe &amp; College Apps</div>
             <div>
               <div class="entry-title">${escapeHtml(e.org)}</div>
               <div class="entry-meta">
-                ${e.date}${tasksText}${supText}
+                ${e.date}${supText}
               </div>
               <div style="margin-top: 5px;">
-                <span class="badge badge-cat">${escapeHtml(e.category)}</span>
-                <span class="badge ${badgeClass}" data-toggle="${e.id}" title="Tap to toggle status">${e.status}</span>
+                <span class="badge">${escapeHtml(e.category)}</span>
               </div>
             </div>
             <div class="entry-hours">${formatHrs(e.minutes)} hrs</div>
@@ -514,18 +752,6 @@ MapSwipe &amp; College Apps</div>
           </div>
         `;
         entriesList.appendChild(div);
-      });
-
-      // Wire row actions
-      entriesList.querySelectorAll("[data-toggle]").forEach(el => {
-        el.addEventListener("click", () => {
-          const item = entries.find(x => x.id === el.dataset.toggle);
-          if (item) {
-            item.status = item.status === "Verified" ? "Pending" : "Verified";
-            saveEntries();
-            render();
-          }
-        });
       });
 
       entriesList.querySelectorAll("[data-edit]").forEach(el => {
@@ -540,12 +766,10 @@ MapSwipe &amp; College Apps</div>
           orgInput.value = item.org;
           hoursInput.value = Math.floor(item.minutes / 60);
           minsInput.value = item.minutes % 60;
-          tasksInput.value = item.tasks || "";
           supervisorInput.value = item.supervisor || "";
           contactInput.value = item.contact || "";
           notesInput.value = item.notes || "";
           setCategory(item.category);
-          setStatus(item.status);
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
@@ -575,15 +799,13 @@ MapSwipe &amp; College Apps</div>
         alert("No entries to export.");
         return;
       }
-      const headers = ["Date", "Category", "Organization", "Hours", "Minutes", "MapSwipe Tasks", "Status", "Supervisor", "Contact", "Notes"];
+      const headers = ["Date", "Category", "Organization", "Hours", "Minutes", "Supervisor", "Contact", "Notes"];
       const rows = entries.map(e => [
         e.date,
         e.category,
         e.org,
         (e.minutes / 60).toFixed(2),
         e.minutes,
-        e.tasks || 0,
-        e.status,
         e.supervisor || "",
         e.contact || "",
         (e.notes || "").replace(/\n/g, " ")
